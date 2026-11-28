@@ -7,7 +7,7 @@ draft: false
 tags: ["hardware", "reverse-engineering", "hacking", "Yuka Mini 2 1000", "UART", "Bluetooth", "Linux", "LiDAR", "Mammotion"]
 description: "Reverse engineering and hacking my Mammotion Yuka Mini 2 1000 robot mower: UART root access, firmware analysis, Bluetooth research and LiDAR mapping."
 summary: "A hands-on Mammotion Yuka Mini 2 1000 reverse-engineering story: UART root access, firmware analysis, Bluetooth security research, LiDAR maps and an Android app, with help from AI."
-images: ["/images/yuka/robot-exterior.png", "/images/yuka/compute-board.jpg"]
+images: ["/images/yuka/robot-exterior.png", "/images/yuka/compute-board-heatsink-removed.jpg"]
 slug: "yuka-robot-root-bluetooth-lidar"
 showToc: true
 TocOpen: false
@@ -35,7 +35,7 @@ There was a fairly capable Linux machine in there. It just happened to have whee
 
 {{< figure src="/images/yuka/robot-opened.jpg" alt="Opened Yuka mower with its connected boards, wiring and heatsinks exposed" caption="The starting point: several boards, plenty of wiring, and no reason to assume the first debug header would be the right one." width="580" align="center" >}}
 
-{{< figure src="/images/yuka/compute-board.jpg" alt="Mammotion Yuka Mini 2 1000 compute board with the cooling assembly removed, exposing the processor, memory and connectors" caption="The compute board with its cooling assembly removed. Identifying this board was more useful than chasing every promising-looking header." >}}
+{{< figure src="/images/yuka/compute-board-heatsink-removed.jpg" alt="Mammotion Yuka Mini 2 1000 compute board on the workbench beside its removed heatsink and pink thermal interface material" caption="With the heatsink lifted off, the compute board and its connectors are much easier to inspect." width="580" align="center" >}}
 
 ## A login password, then a bootloader prompt
 
@@ -59,6 +59,8 @@ The boot log printed successful signature checks too. The result here was specif
 A shell was useful. Copying roughly 31 GB through the serial cable sounded less useful.
 
 The compute board had a USB-A host socket occupied by a removable connectivity dongle. Because it was a host port, the practical extraction device was a flash drive. With power off, I swapped the dongle for a **64 GB Kingston drive**.
+
+{{< figure src="/images/yuka/usb-firmware-extraction.jpg" alt="64 GB Kingston USB flash drive connected to the Yuka compute board beside its cooling fan during firmware extraction" caption="The 64 GB Kingston drive in the compute board’s USB host socket, ready to receive the firmware backup. The fan and heatsink stayed in place." >}}
 
 Back in the recovery shell, we verified the external disk's identity before formatting its partition as exFAT. FAT32's 4 GB file limit would not have accommodated the main eMMC image: **31,272,730,624 bytes**.
 
