@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="210" viewBox="0 0 940 210" font-family="system-ui, 'Segoe UI', Helvetica, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+  </defs>
+  <rect width="940" height="210" rx="12" fill="#fbfcfe" stroke="#d8dee7"/>
+
+  <line x1="196" y1="80" x2="236" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="426" y1="80" x2="466" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="656" y1="80" x2="696" y2="80" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="30" y="46" width="166" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="113" y="74" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">SysV init</text>
+  <text x="113" y="92" text-anchor="middle" font-size="11" fill="#64748b">runlevel 3</text>
+
+  <rect x="240" y="46" width="186" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="333" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">rcS: S?? scripts</text>
+  <text x="333" y="88" text-anchor="middle" font-size="11" fill="#64748b">mounts &#183; camera/ISP/NPU</text>
+  <text x="333" y="103" text-anchor="middle" font-size="11" fill="#64748b">kernel modules</text>
+
+  <rect x="470" y="46" width="186" height="68" rx="8" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <text x="563" y="70" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">A/B slot aliases</text>
+  <text x="563" y="88" text-anchor="middle" font-size="11" fill="#475569">system slot vs app slot</text>
+  <text x="563" y="103" text-anchor="middle" font-size="11" fill="#475569">can differ after OTA</text>
+
+  <rect x="700" y="46" width="210" height="68" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="805" y="70" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b">/app/init.sh</text>
+  <text x="805" y="88" text-anchor="middle" font-size="11" fill="#64748b">DDS config, launch order,</text>
+  <text x="805" y="103" text-anchor="middle" font-size="11" fill="#64748b">process supervisor</text>
+
+  <text x="30" y="160" font-size="12" fill="#475569">Read-only from the extracted firmware: the startup scripts and configs name every step above. Nothing here is a guess about runtime behaviour.</text>
+  <text x="30" y="180" font-size="11" fill="#94a3b8" font-style="italic">Every step above is named in the extracted startup files.</text>
+</svg>
