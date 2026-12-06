@@ -1,6 +1,7 @@
 """Check the exact static artifact that will be uploaded to GitHub Pages."""
 
 import csv
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -13,11 +14,39 @@ from urllib.robotparser import RobotFileParser
 SITE = "https://innerfirez.github.io/"
 HOST = urlsplit(SITE).hostname
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-TEXT_EXTENSIONS = {".css", ".html", ".js", ".json", ".map", ".svg", ".txt", ".xml", ".webmanifest"}
 LOOPBACK = re.compile(
-    rb"https?://(?:localhost\.?|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?=[:/?#\s\"'<>]|$)",
+    r"^(?:https?:)?//(?:localhost\.?|127(?:\.\d{1,3}){3}|0\.0\.0\.0|\[::1\])(?=[:/?#\s]|$)",
     re.IGNORECASE,
 )
+SOCIAL_URLS = {"og:url", "og:image", "og:image:url", "og:image:secure_url",
+               "twitter:url", "twitter:image", "twitter:image:src"}
+SCHEMA_URLS = {"@context", "@id", "url", "image", "logo", "mainEntityOfPage", "item",
+               "contentUrl", "thumbnailUrl", "sameAs"}
+
+
+def schema_urls(value, key=None):
+    if isinstance(value, dict):
+        for field, child in value.items():
+            yield from schema_urls(child, field)
+    elif isinstance(value, list):
+        for child in value:
+            yield from schema_urls(child, key)
+    elif isinstance(value, str) and key in SCHEMA_URLS:
+        yield value
+
+
+def rss_urls(root):
+    for group in root.findall("./channel") + root.findall("./channel/item"):
+        for element in group:
+            name = element.tag.rsplit("}", 1)[-1]
+            if name == "link" or (name == "guid" and element.get("isPermaLink") != "false"):
+                yield element.get("href") or element.text or ""
+            if name == "enclosure":
+                yield element.get("url", "")
+
+
+def has_loopback(urls):
+    return any(LOOPBACK.match(url.strip()) for url in urls)
 
 
 class Page(HTMLParser):
@@ -27,7 +56,11 @@ class Page(HTMLParser):
         self.directives = set()
         self.anchors = set()
         self.references = set()
+        self.metadata_urls = set()
+        self.redirects = False
+        self.schema_source = None
         self.feed(source)
+        self.close()
 
     def handle_starttag(self, tag, attrs):
         attrs = {key: value or "" for key, value in attrs}
@@ -42,11 +75,32 @@ class Page(HTMLParser):
             content = attrs.get("content", "")
             if name == "robots" or "bot" in name:
                 self.directives.update(re.split(r"[,\s]+", content.lower()))
-            if name == "twitter:image" or attrs.get("property") == "og:image":
+            if name in SOCIAL_URLS or attrs.get("property", "").lower() in SOCIAL_URLS:
+                self.metadata_urls.add(content)
                 self.references.add(content)
+            if attrs.get("http-equiv", "").lower() == "refresh":
+                self.redirects = True
+                target = re.search(r"\burl\s*=\s*(.+)", content, re.IGNORECASE)
+                if target:
+                    self.metadata_urls.add(target[1].strip(" \'\""))
+        if tag == "script" and attrs.get("type", "").lower() == "application/ld+json":
+            self.schema_source = []
         for attribute in ("href", "src", "poster"):
             if attrs.get(attribute):
                 self.references.add(attrs[attribute])
+                # Article links can point to loopback as part of a demonstration.
+                if tag != "a":
+                    self.metadata_urls.add(attrs[attribute])
+
+    def handle_data(self, data):
+        if self.schema_source is not None:
+            self.schema_source.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "script" and self.schema_source is not None:
+            schema = json.loads("".join(self.schema_source))
+            self.metadata_urls.update(schema_urls(schema))
+            self.schema_source = None
 
 
 def output_path(url):
@@ -65,13 +119,17 @@ def validate(output, inventory):
             continue
         path = file.relative_to(output).as_posix()
         files.add(path)
-        if file.suffix.lower() not in TEXT_EXTENSIONS:
-            continue
-        source = file.read_bytes()
-        if LOOPBACK.search(source):
-            errors.add(f"{path}: contains a loopback URL")
-        if file.suffix == ".html":
-            pages[path] = Page(source.decode("utf-8"))
+        try:
+            if file.suffix == ".html":
+                page = Page(file.read_text(encoding="utf-8"))
+                pages[path] = page
+                if has_loopback(page.metadata_urls):
+                    errors.add(f"{path}: contains a loopback URL in metadata or resources")
+            if file.suffix == ".xml" and path != "sitemap.xml":
+                if has_loopback(rss_urls(ET.parse(file).getroot())):
+                    errors.add(f"{path}: contains a loopback URL in RSS metadata")
+        except (ValueError, ET.ParseError) as error:
+            errors.add(f"{path}: {error}")
 
     sitemap = ET.parse(output / "sitemap.xml").getroot()
     if sitemap.tag != NS + "urlset" or not len(sitemap):
@@ -95,8 +153,8 @@ def validate(output, inventory):
 
     robots = RobotFileParser()
     robots.parse((output / "robots.txt").read_text(encoding="utf-8").splitlines())
-    if SITE + "sitemap.xml" not in (robots.site_maps() or []):
-        errors.add("robots.txt: missing the production sitemap URL")
+    if robots.site_maps() != [SITE + "sitemap.xml"]:
+        errors.add("robots.txt: expected the production sitemap URL")
 
     with inventory.open(encoding="utf-8", newline="") as file:
         posts = {
@@ -108,12 +166,16 @@ def validate(output, inventory):
         errors.add("Hugo published inventory has no articles")
     for url in posts - urls:
         errors.add(f"sitemap.xml: published article missing: {url}")
+    for url in {SITE, SITE + "posts/"} - urls:
+        errors.add(f"sitemap.xml: required index page missing: {url}")
 
     for url in urls:
         page = pages.get(output_path(url))
         if page is None:
             errors.add(f"sitemap.xml: no generated HTML for {url}")
             continue
+        if page.redirects:
+            errors.add(f"{url}: sitemap URL has an HTML redirect")
         if page.canonicals != [url]:
             errors.add(f"{url}: expected one self-referencing canonical, got {page.canonicals}")
         if page.directives & {"noindex", "nofollow", "none"}:

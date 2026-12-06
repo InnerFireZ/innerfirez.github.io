@@ -45,7 +45,8 @@ jobs:
           SITE_DIR: ${{ steps.build.outputs.directory }}
         run: |
           hugo list published --environment production > "$RUNNER_TEMP/hugo-published.csv"
-          python3 .github/scripts/validate_seo.py "$SITE_DIR" "$RUNNER_TEMP/hugo-published.csv"
+          python3 -B -m unittest discover -s .github/scripts
+          python3 -B .github/scripts/validate_seo.py "$SITE_DIR" "$RUNNER_TEMP/hugo-published.csv"
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
