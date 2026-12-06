@@ -1,6 +1,7 @@
 ---
 title: "Reverse Engineering an ANJIA PTZ IP Camera"
 date: 2026-01-13
+lastmod: 2026-04-16
 author: "Zachary Mitev"
 draft: false
 tags: ["CVE-2026-31077", "hardware", "reverse-engineering", "UART", "ingenic-t31", "root-access", "backdoor"]
@@ -8,6 +9,7 @@ showToc: true
 TocOpen: true
 description: "A technical reverse-engineering analysis of a low-cost PTZ IP camera, including UART access, firmware extraction, and undocumented backdoors - CVE-2026-31077"
 
+images: ["/images/camera_exterior_label.png"]
 ---
 
 

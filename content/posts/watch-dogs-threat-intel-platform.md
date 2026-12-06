@@ -1,12 +1,15 @@
 ---
 title: "Watch Dogs: Torrent Peer Threat Intel for Bulgaria"
 date: 2026-02-03
+lastmod: 2026-02-04
 author: "Zachary Mitev"
 draft: false
 tags: ["threat-intel", "osint", "python", "flask", "maps", "security"]
 summary: "Monitor torrent peers, enrich IPs with multiple intel sources, and visualize risk on a live map with Part of analytics."
 showToc: true
 TocOpen: true
+description: "Watch Dogs maps BitTorrent peer activity across Bulgaria and enriches IP addresses with threat intelligence for analysis."
+images: ["/images/wd/bg-map.png"]
 ---
 
 ## Overview

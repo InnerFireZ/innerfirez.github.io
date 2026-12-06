@@ -1,0 +1,13 @@
+{{- define "main" }}
+{{- partial "index_profile.html" . }}
+{{- with first 3 (where site.RegularPages "Section" "posts").ByPublishDate.Reverse }}
+<section class="post-content recent-posts" aria-labelledby="recent-posts">
+    <h2 id="recent-posts">Recent write-ups</h2>
+    <ul>
+        {{- range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+        {{- end }}
+    </ul>
+</section>
+{{- end }}
+{{- end }}

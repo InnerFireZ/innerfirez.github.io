@@ -26,6 +26,7 @@ unsafe = true
     ShowPostNavLinks = true
     ShowLastMod = true
     enableSearch = true
+    ShowRssButtonInSectionTermList = true
 
 socialIcons = [
     { name = "github", url = "https://github.com/innerfirez" },
@@ -36,7 +37,7 @@ socialIcons = [
     enabled = true
     title = "Root Access to Knowledge"
     subtitle = "Reverse Engineering · Experiments · Hardware Hacking"
-    imageUrl = "https://avatars.githubusercontent.com/u/47434937"
+    imageUrl = "/apple-touch-icon.png"
     imageTitle = "My Avatar"
     imageWidth = 120
     imageHeight = 120
@@ -49,13 +50,5 @@ socialIcons = [
         name = "My GitHub"
         url = "https://github.com/innerfirez"
 
-[outputs]                                                                                                                                                                               
-    home     = ["HTML", "RSS", "sitemap"]
-    section  = ["HTML"]                                                                                                                                                                   
-    taxonomy = ["HTML"]                                     
-    term     = ["HTML"]
-    page     = ["HTML"]
-                                                                                                                                                                                          
-[sitemap]
-    changefreq = 'monthly'
-    priority = 0.5
+[params.assets]
+    favicon = "/apple-touch-icon.png"

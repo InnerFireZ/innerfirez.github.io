@@ -1,0 +1,7 @@
+.recent-posts {
+    padding-bottom: var(--gap);
+}
+
+.recent-posts h2 {
+    margin-top: 0;
+}

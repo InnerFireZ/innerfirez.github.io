@@ -7,6 +7,8 @@ tags: ["threat-intel", "malware", "stealer", "hacking", "security"]
 summary: "I want to share one old fun experience of taking down stealers and make quick interview with one of them."
 showToc: true
 TocOpen: true
+description: "A firsthand account of investigating a credential-stealing malware operation, following its infrastructure, and interviewing one of the people involved."
+images: ["/images/hk/network-activity.png"]
 ---
 
 ## Summary
