@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 560" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#374151"/>
+    </marker>
+    <marker id="a4g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#1a7f4b"/>
+    </marker>
+  </defs>
+
+  <!-- phone -->
+  <rect x="20" y="190" width="190" height="130" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="115" y="238" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Your phone</text>
+  <text x="115" y="260" text-anchor="middle" font-size="12" fill="#4b5563">companion app</text>
+  <text x="115" y="278" text-anchor="middle" font-size="12" fill="#4b5563">(stock or ours —</text>
+  <text x="115" y="294" text-anchor="middle" font-size="12" fill="#4b5563">same services)</text>
+
+  <!-- BLE link -->
+  <line x1="210" y1="255" x2="268" y2="255" stroke="#374151" stroke-width="2" marker-end="url(#a4)" marker-start="url(#a4)"/>
+  <text x="239" y="243" text-anchor="middle" font-size="11" fill="#6b7280">BLE · GATT</text>
+
+  <!-- ring container -->
+  <rect x="250" y="60" width="710" height="470" rx="14" fill="none" stroke="#1f2937" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="270" y="86" font-size="13" font-weight="700" fill="#374151">ON THE RING — STOCK FIRMWARE</text>
+
+  <rect x="300" y="100" width="240" height="80" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="420" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">GATT services</text>
+  <text x="420" y="150" text-anchor="middle" font-size="11" fill="#4b5563">notification relay · display text</text>
+  <text x="420" y="166" text-anchor="middle" font-size="11" fill="#4b5563">LED control · battery telemetry · OTA</text>
+
+  <rect x="300" y="220" width="240" height="70" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="420" y="248" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">BLE stack</text>
+  <text x="420" y="268" text-anchor="middle" font-size="11" fill="#4b5563">Realtek BEE3 (GAP / GATT)</text>
+
+  <rect x="300" y="330" width="240" height="90" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="420" y="360" text-anchor="middle" font-size="14" font-weight="700" fill="#111827">Event loop</text>
+  <text x="420" y="380" text-anchor="middle" font-size="11" fill="#4b5563">20 ms tick · button events</text>
+  <text x="420" y="396" text-anchor="middle" font-size="11" fill="#4b5563">watchdog feed · charger poll</text>
+
+  <line x1="420" y1="180" x2="420" y2="218" stroke="#374151" stroke-width="2" marker-end="url(#a4)" marker-start="url(#a4)"/>
+  <line x1="420" y1="290" x2="420" y2="328" stroke="#374151" stroke-width="2" marker-end="url(#a4)" marker-start="url(#a4)"/>
+
+  <!-- peripherals -->
+  <rect x="600" y="90" width="340" height="56" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="770" y="114" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Face display</text>
+  <text x="770" y="132" text-anchor="middle" font-size="11" fill="#4b5563">text · battery · alerts</text>
+
+  <rect x="600" y="166" width="340" height="56" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="770" y="190" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Inner pulse + outer red/green LEDs</text>
+  <text x="770" y="208" text-anchor="middle" font-size="11" fill="#4b5563">status + execution light</text>
+
+  <rect x="600" y="242" width="340" height="56" rx="10" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="770" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Button → event taps</text>
+  <text x="770" y="284" text-anchor="middle" font-size="11" fill="#4b5563">stock: notification / media hooks</text>
+
+  <rect x="600" y="318" width="340" height="64" rx="10" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="770" y="344" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Charger IC @ I2C 0x07</text>
+  <text x="770" y="364" text-anchor="middle" font-size="11" fill="#4b5563">red-blink profile · charge-off on removal</text>
+
+  <path d="M540 355 H572 V118 H598" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a4)"/>
+  <path d="M540 372 H580 V194 H598" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a4)"/>
+  <path d="M600 270 H566 V375 H542" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#a4)"/>
+  <path d="M600 350 H560 V398 H542" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#a4)"/>
+
+  <!-- overlay -->
+  <rect x="300" y="452" width="440" height="62" rx="10" fill="#e8f5ee" stroke="#1a7f4b" stroke-width="2"/>
+  <text x="520" y="476" text-anchor="middle" font-size="13" font-weight="700" fill="#111827">Our overlay adds (same loop &amp; services)</text>
+  <text x="520" y="496" text-anchor="middle" font-size="11" fill="#4b5563">HID keyboard mode + ducky · owner protection (RAM, 60 s HOLD) · one-shot self-release</text>
+  <line x1="420" y1="452" x2="420" y2="422" stroke="#1a7f4b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a4g)"/>
+</svg>
