@@ -5,6 +5,7 @@ lastmod: 2026-12-06
 author: "Zachary Mitev"
 draft: false
 tags: ["reverse-engineering", "hardware", "BLE", "HID", "UART", "AI", "automation", "firmware", "Cardputer", "Android", "Firmware"]
+categories: ["hardware", "reverse-engineering"]
 description: "How I automated power control, UART debugging and firmware extraction around a cheap BLE smart ring, and let an AI agent do the reverse engineering — ending in a ring that types on any phone and leaves by itself."
 summary: "Two opened rings, a bench power supply on a script, a Cardputer as SSH-able UART bridge, and an AI agent driving it all: the PwnRing story of automated hardware reverse engineering, from UART pin hunting to a self-releasing BLE HID keyboard."
 images: ["/images/pwnring/bench-cardputer.jpg", "/images/pwnring/uart-pads-wired.jpg", "/images/pwnring/app-connected.png"]
