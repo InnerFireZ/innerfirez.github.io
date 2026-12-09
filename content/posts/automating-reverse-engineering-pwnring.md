@@ -235,7 +235,7 @@ patch.
 
 ![FW47 one-shot flow: tap types the payload, ~1.2 s after the last keystroke the ring leaves keyboard mode and drops the victim link, owner auto-reconnects](/images/pwnring/fw47-flow.svg)
 
-The Android app (0.7.106) carries these firmware images as pinned, sha256-checked
+The Android app carries these firmware images as pinned, sha256-checked
 assets: a fresh stock ring — original firmware — flashes straight to **FW49**
 over BLE from inside the app, in one tap — no PC, no UART, no surgery.
 
@@ -283,8 +283,8 @@ The execution LED lighting green while the bench ring runs its typing demo:
   the pad hunting, the "wait, what IS this pin" moments. The agent is the
   hands; I'm still the one who opens rings.
 
-Repo: [`innerfirez/pwnring`](https://github.com/InnerFireZ/pwnring) (APK 0.7.106,
-original FW12 + FW48/FW49 beta bins, full source). If you like turning cheap BLE toys into
+Repo: [`innerfirez/pwnring`](https://github.com/InnerFireZ/pwnring) (Android app,
+original stock + FW49 beta bins, full source). If you like turning cheap BLE toys into
 infrastructure, this is the template: open it, wire it, script it, and let the
 agent do the boring half. Note it's experimental software — use it at your own
 risk.
