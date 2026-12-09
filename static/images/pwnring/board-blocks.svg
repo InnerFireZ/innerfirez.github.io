@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 660" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#374151"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- power chain -->
+  <rect x="30" y="270" width="160" height="96" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="110" y="308" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Li-ion cell</text>
+  <text x="110" y="332" text-anchor="middle" font-size="13" fill="#4b5563">~3.3 V</text>
+
+  <rect x="250" y="250" width="200" height="136" rx="12" fill="#e8f5ee" stroke="#1a7f4b" stroke-width="2"/>
+  <text x="350" y="286" text-anchor="middle" font-size="17" font-weight="700" fill="#111827">Charger + PMIC</text>
+  <text x="350" y="310" text-anchor="middle" font-size="13" fill="#374151">charger IC @ I2C 0x07</text>
+  <text x="350" y="330" text-anchor="middle" font-size="13" fill="#374151">reports mV + charge flag</text>
+  <text x="350" y="356" text-anchor="middle" font-size="12" fill="#6b7280" font-style="italic">(sleeps &amp; NACKs on bench-only power)</text>
+
+  <rect x="510" y="230" width="240" height="176" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2.5"/>
+  <text x="630" y="272" text-anchor="middle" font-size="18" font-weight="700" fill="#111827">BLE SoC</text>
+  <text x="630" y="298" text-anchor="middle" font-size="14" fill="#374151">Realtek RTL876x family</text>
+  <text x="630" y="320" text-anchor="middle" font-size="13" fill="#6b7280">(the BEE3 SDK ring)</text>
+  <text x="630" y="352" text-anchor="middle" font-size="12" fill="#6b7280" font-style="italic">markings = black epoxy blobs;</text>
+  <text x="630" y="370" text-anchor="middle" font-size="12" fill="#6b7280" font-style="italic">known by what runs on it</text>
+
+  <!-- outputs right column -->
+  <rect x="800" y="60" width="160" height="86" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="880" y="94" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">BLE radio</text>
+  <text x="880" y="116" text-anchor="middle" font-size="12" fill="#4b5563">crystal · RF passives</text>
+
+  <rect x="800" y="186" width="160" height="96" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="880" y="218" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">GPIO / PWM</text>
+  <text x="880" y="240" text-anchor="middle" font-size="12" fill="#4b5563">inner pulse LEDs</text>
+  <text x="880" y="258" text-anchor="middle" font-size="12" fill="#4b5563">outer red/green</text>
+
+  <rect x="800" y="322" width="160" height="86" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="880" y="356" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Face display</text>
+  <text x="880" y="378" text-anchor="middle" font-size="12" fill="#4b5563">text · battery · alerts</text>
+
+  <rect x="800" y="448" width="160" height="86" rx="12" fill="#ffffff" stroke="#1f2937" stroke-width="2"/>
+  <text x="880" y="482" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">Tact button</text>
+  <text x="880" y="504" text-anchor="middle" font-size="12" fill="#4b5563">payload trigger / HOLD</text>
+
+  <!-- UART taps -->
+  <rect x="510" y="452" width="240" height="92" rx="12" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+  <text x="630" y="486" text-anchor="middle" font-size="15" font-weight="700" fill="#111827">UART taps</text>
+  <text x="630" y="508" text-anchor="middle" font-size="12" fill="#4b5563">3V3 · RX · TX · GND</text>
+  <text x="630" y="526" text-anchor="middle" font-size="12" fill="#4b5563">LOG = boot log @ 2 Mbaud</text>
+
+  <!-- arrows: power chain -->
+  <line x1="190" y1="318" x2="248" y2="318" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="450" y1="318" x2="508" y2="318" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- SoC to outputs -->
+  <path d="M750 268 H775 V103 H798" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M750 300 H775 V234 H798" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M750 340 H798" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- button into SoC -->
+  <path d="M798 491 H775 V380 H752" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- SoC <-> UART -->
+  <line x1="630" y1="406" x2="630" y2="450" stroke="#b45309" stroke-width="2" marker-end="url(#arrO)" marker-start="url(#arrO)"/>
+
+  <!-- bench strip -->
+  <rect x="30" y="580" width="430" height="62" rx="12" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="245" y="606" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">DPS-150 bench supply</text>
+  <text x="245" y="626" text-anchor="middle" font-size="12" fill="#4b5563">scripted 3.3 V power cycles, receipts per action</text>
+  <line x1="110" y1="580" x2="110" y2="368" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrO)"/>
+
+  <rect x="500" y="580" width="460" height="62" rx="12" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="730" y="606" text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">M5Stack Cardputer — SSH bench bridge</text>
+  <text x="730" y="626" text-anchor="middle" font-size="12" fill="#4b5563">boot-strap line via 1 kΩ (LOW at power-up = programming boot) · passive LOG tap</text>
+  <path d="M560 580 V546" fill="none" stroke="#b45309" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrO)"/>
+</svg>
