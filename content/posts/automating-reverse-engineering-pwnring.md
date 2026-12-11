@@ -1,13 +1,13 @@
 ---
 title: "Automating Reverse Engineering: Building PwnRing with an AI Agent"
 date: 2026-12-06
-lastmod: 2026-12-06
+lastmod: 2026-12-11
 author: "Zachary Mitev"
 draft: false
-tags: ["reverse-engineering", "hardware", "BLE", "HID", "UART", "AI", "automation", "firmware", "Cardputer", "Android", "Firmware"]
+tags: ["reverse-engineering", "hardware", "BLE", "HID", "UART", "AI", "automation", "firmware", "Cardputer", "Android", "Firmware", "NFC"]
 categories: ["hardware", "reverse-engineering"]
-description: "How I automated power control, UART debugging and firmware extraction around a cheap BLE smart ring, and let an AI agent do the reverse engineering — ending in a ring that types on any phone and leaves by itself."
-summary: "Two opened rings, a bench power supply on a script, a Cardputer as SSH-able UART bridge, and an AI agent driving it all: the PwnRing story of automated hardware reverse engineering, from UART pin hunting to a self-releasing BLE HID keyboard."
+description: "How I automated power control, UART debugging and firmware extraction around a cheap BLE smart ring, and let an AI agent do the reverse engineering — ending in a ring that types on any phone and leaves by itself. Next: a second, NFC-pairing ring to make the victim's pairing step hands-free."
+summary: "Two opened rings, a bench power supply on a script, a Cardputer as SSH-able UART bridge, and an AI agent driving it all: the PwnRing story of automated hardware reverse engineering, from UART pin hunting to a self-releasing BLE HID keyboard — plus the two-ring NFC trick that automates even the pairing."
 images: ["/images/pwnring/bench-cardputer.jpg", "/images/pwnring/uart-pads-wired.jpg", "/images/pwnring/app-connected.png"]
 slug: "automating-reverse-engineering-pwnring"
 showToc: true
@@ -63,7 +63,7 @@ or over UART and observed in the boot log. Harder to build, far more honest
 to debug.
 
 **Ring #3 — the final version.** The third ring stayed sealed and became the
-demo ring: it lives on my finger, runs the FW49 beta and does the HID trick on
+demo ring: it lives on my finger, runs the latest beta and does the HID trick on
 phones. Nothing soldered on it — it takes firmware over BLE exactly like a
 future buyer's ring would.
 
@@ -229,15 +229,15 @@ mechanisms:
   60-second window — proof of possession. Owner lives in RAM: reboot and
   it's gone, re-claim required.
 
-FW47 added the finishing touch: ~1.2 s after a typing run
+One more detail makes the trick: ~1.2 s after a typing run
 ends, the ring quietly leaves keyboard mode and drops the link on its own.
 The victim's phone never notices anything — it's a single small runtime
 patch.
 
-![FW47 one-shot flow: tap types the payload, ~1.2 s after the last keystroke the ring leaves keyboard mode and drops the victim link, owner auto-reconnects](/images/pwnring/fw47-flow.svg)
+![One-shot self-release flow: tap types the payload, ~1.2 s after the last keystroke the ring leaves keyboard mode and drops the victim link, owner auto-reconnects](/images/pwnring/fw47-flow.svg)
 
 The Android app carries these firmware images as pinned, sha256-checked
-assets: a fresh stock ring — original firmware — flashes straight to **FW49**
+assets: a fresh stock ring — original firmware — flashes straight to the **latest beta**
 over BLE from inside the app, in one tap — no PC, no UART, no surgery.
 
 ![The app: connected to the ring, owner role held, live "1337" preview](/images/pwnring/app-connected.png)
@@ -271,6 +271,34 @@ The execution LED lighting green while the bench ring runs its typing demo:
 
 ![Ring execution LED glowing green during the live typing demo](/images/pwnring/led-demo.gif)
 
+## The next move: a second ring
+
+One gesture in the trick is still manual: the victim's phone pairing screen.
+Commodity hardware turns even that into a natural motion — a programmable
+NFC ring.
+
+![A black programmable NFC ring resting on a wooden desk — off-the-shelf NFC rings like this are written from an Android phone and can carry a Bluetooth pairing profile](/images/pwnring/nfc-pair-ring.jpg)
+
+These are cheap off-the-shelf NFC rings — the kind you program from an Android
+phone — and one can carry a Bluetooth pairing profile. Worn on the same hand,
+hidden on the palm side, a tap reads as *reaching for the phone*: the
+pairing prompt appears while the hand is still up, looking like nothing at
+all.
+
+Pair that with the PwnRing — a plain BLE keyboard in keyboard mode — and the
+two rings become one chain: the NFC ring fires the pairing gesture, the
+PwnRing types the prepared payload the moment it's connected. Pairing and
+typing happen inside a single natural hand movement. The one-shot self-release
+closes the keyboard link ~1.2 s after the last keystroke, and the ring walks
+away on its own. The victim never sees a Disconnect — they just saw a hand
+reach for a phone.
+
+Two rings, worn as jewelry, and the attack needs nothing else: no handler
+phone, no laptop, no bench gear in sight. The pair-and-type chain rides
+entirely off the rings themselves — the lowest-profile version of the trick is
+also the one that looks like nothing at all. Two rings on a hand, and the most
+conspicuous moment of the whole chain is someone checking their phone.
+
 ## What it taught me
 
 - **Automation is the multiplier.** One scripted power cycle is a minute of my
@@ -285,7 +313,7 @@ The execution LED lighting green while the bench ring runs its typing demo:
   hands; I'm still the one who opens rings.
 
 Repo: [`innerfirez/pwnring`](https://github.com/InnerFireZ/pwnring) (Android app,
-original stock + FW49 beta bins, full source). If you like turning cheap BLE toys into
+original stock + latest beta bins, full source). If you like turning cheap BLE toys into
 infrastructure, this is the template: open it, wire it, script it, and let the
 agent do the boring half. Note it's experimental software — use it at your own
 risk.
